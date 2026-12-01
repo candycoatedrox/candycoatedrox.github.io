@@ -33,8 +33,8 @@
 
     <form id="logout" action="../../logout.html.php">
         <input id="userID" type="hidden" name="userID" value="<?php echo extractFolderNumber('user.html.php') ?>">
-        <input id="timeLoggedIn" type="hidden" name="timeLoggedIn">
-        <input style="display:none" type="submit">
+        <input id="timeLoggedIn" type="hidden" name="timeLoggedIn" value="100">
+        <input type="submit">
     </form>
 
     <script>

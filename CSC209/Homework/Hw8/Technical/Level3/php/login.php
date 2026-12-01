@@ -13,6 +13,14 @@ function validateForm($username, $password) {
     return -1;
 }
 
+function updateUserData($userID, $sessionTime, $filePath) {
+    global $DATA;
+    $DATA[$userID]['loggedtimes']++;
+    $DATA[$userID]['minuteslogged'][] = (int) $sessionTime;
+
+    writeToUsers($filePath);
+}
+
 function extractFolderNumber($path) {
     $filepath = realpath($path);
     $directory = dirname($filepath);

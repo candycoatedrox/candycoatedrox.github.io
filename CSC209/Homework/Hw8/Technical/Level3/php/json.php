@@ -7,8 +7,7 @@ function readJSON($path) {
 
 function writeToUsers($path) {
     global $DATA;
-    $file = fopen($path, 'w');
-    fwrite($file, json_encode($DATA));
+    file_put_contents($path, json_encode($DATA));
 }
 
 function createAdminTable($path) {

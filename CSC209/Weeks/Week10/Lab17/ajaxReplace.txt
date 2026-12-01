@@ -1,0 +1,2 @@
+<p>This is some HTML <b>sent by AJAX!</b></p>
+<p>Wow... how cool is that!</p>

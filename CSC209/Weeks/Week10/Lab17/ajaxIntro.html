@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Intro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { padding: 0 10px; }
+    </style>
+</head>
+<body>
+    <h1>AJAX Intro</h1>
+    <p><i><a href="../../../main.html">Back to index</a></i></p>
+
+    <br>
+
+    <div id="demo">
+        <p>Let AJAX change the content of this div:</p>
+        <button onclick="loadDoc()">Run request</button>
+    </div>
+
+    <script>
+        function loadDoc() {
+            const xhttp = new XMLHttpRequest();
+            xhttp.onload = function () { document.getElementById('demo').innerHTML = this.responseText; };
+            xhttp.open("GET", "ajaxReplace.txt");
+            xhttp.send();
+        }
+    </script>
+</body>
+</html>

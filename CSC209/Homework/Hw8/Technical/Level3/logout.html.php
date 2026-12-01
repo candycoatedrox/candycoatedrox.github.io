@@ -19,6 +19,8 @@
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $USERID = $_POST["userID"];
         $SESSIONTIME = $_POST["timeLoggedIn"];
+        
+        updateUserData($USERID, $SESSIONTIME, 'users.json');
     }
     ?>
 </head>
@@ -35,7 +37,7 @@
     <p>Session time: <?php echo $SESSIONTIME ?></p>
     
     <?php
-    if ($_SERVER["REQUEST_METHOD"] == "POST") echo "<p>a</p>"; // ????
+    if ($_SERVER["REQUEST_METHOD"] == "POST") echo "<p>page loaded via POST</p>"; // ????
     ?>
 </body>
 </html>
