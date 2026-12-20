@@ -13,19 +13,22 @@
 
     "modalType": "<span class='modalPokemonType typeTYPE'>TYPE</span>",
     "modalStat": "<div><span class='modalPokemonOverviewHeader'>STATNAME:</span> <span class='modalPokemonOverviewData'>STATVALUE</span></div>",
-    "modalEvoPokemon": "<li ONCLICK><span class='browserListName'><img src='images/pokedex/sprites/DEXID.png' class='browserSprite'>#DEXID SPECIESNAME</span></li>",
+    "modalEvoPokemon": "<li ONCLICK><span class='browserListName'><img src='images/pokedex/sprites/DEXID.png' class='listSprite'>#DEXID SPECIESNAME</span></li>",
 
     "gridListItem": "",
     "gridListItemType": "",
 
-    "browserListItem": "<li id='browserList_ID'><span class='browserListName pokeLink'><img src='IMGSPRITE' class='browserSprite'>#DEXID SPECIESNAME TYPEDOTS</span></li>",
-    "browserListItemType": "<span class='browserTypeDot typeTYPENAME'>TYPELETTER</span>",
+    "browserListItem": "<li id='browserList_ID'><span class='browserListName pokeLink'><img src='IMGSPRITE' class='listSprite'>#DEXID SPECIESNAME TYPEDOTS</span></li>",
+    "browserListItemType": "<span class='typeDot typeTYPENAME'>TYPELETTER</span>",
 
-    "currentTeamRow": "<tr><td ONCLICK>INDEX. POKEINFO</td><td>REMOVEBUTTON</td></tr>",
+    "currentTeamRow": "<tr><td class='currentTeamCell' ONCLICK>INDEX. POKEINFO</td><td>REMOVEBUTTON</td></tr>",
     "currentTeamOnclick": "onclick='changePokemonInfoModalBuilder(_ID, POKEMONINFOMODAL)'",
-    "currentTeamPokemon": "#DEXID SPECIESNAME",
+    "currentTeamPokemon": "<img src='IMGSPRITE' class='listSprite'>#DEXID SPECIESNAME",
     "currentTeamRemoveButton": "<button onclick='removeFromCurrentTeam(INDEX)' class='deleteFromTeamButton'>Remove</button>",
 
-    "teamsListItem": "<div onclick='showTeamDetails(INDEX)' class='listTeamContainer'><div class='listTeamInfo'><span class='listTeamName'>TEAMNAME</span><span class='listTeamTime'>TEAMTIME</span></div><div class='listTeamSpriteContainer'>SPRITES</div></div>",
-    "teamsListItemSprite": "<img class='typeTYPE' src='IMGSPRITE'>"
+    "teamsListItem": "<div onclick='showTeamDetails(INDEX)' class='listTeamContainer typeTYPE'><div class='listTeamInfo'><span class='listTeamName'>TEAMNAME</span><span class='listTeamTime'>TEAMTIME</span></div><div class='listTeamSpriteContainer'>SPRITES</div></div>",
+    "teamsListItemSprite": "<img class='typeTYPE' src='IMGSPRITE'>",
+
+    "teamDetails": "<span class='teamDetailsName'>TEAMNAME</span><br><span class='teamDetailsTime'>Last edited: TEAMTIME</span><ol>POKEMON</ol>",
+    "teamDetailsPokemon": "<span class='pokeLink' onclick='changePokemonInfoModal(_ID, POKEMONINFOMODAL)'><img src='IMGSPRITE' class='listSprite'>#DEXID SPECIESNAME TYPEDOTS</span>"
 }

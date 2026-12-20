@@ -102,8 +102,6 @@ session_start();
     </header>
 
     <ul class="navbar">
-        <li><a href="home.html.php">Home</a></li>
-        <li><a href="browse.html.php">Browse Teams</a></li>
         <li><a class="current" href="#">Team Builder</a></li>
         <li><a href="savedTeams.html.php">Saved Teams</a></li>
         <?php if ($ADMINENABLED) echo '<li><a href="admin.html.php">ADMIN</a></li>' ?>
@@ -205,36 +203,36 @@ session_start();
                 <!-- can show 48 pokemon at a time -->
                 <!-- <ul>
                     <li><span class='browserListName' id="browserList0">
-                        <img src="images/pokedex/sprites/001.png" class="browserSprite">
+                        <img src="images/pokedex/sprites/001.png" class="listSprite">
                         #001 Bulbasaur
-                        <span class="browserTypeDot typeGrass">G</span>
+                        <span class="typeDot typeGrass">G</span>
                     </span></li>
                     <li><span class='browserListName'>
-                        <img src="images/pokedex/sprites/002.png" class="browserSprite">
+                        <img src="images/pokedex/sprites/002.png" class="listSprite">
                         #002 Ivysaur
-                        <span class="browserTypeDot typeGrass">G</span>
+                        <span class="typeDot typeGrass">G</span>
                     </span></li>
                     <li><span class='browserListName'>
-                        <img src="images/pokedex/sprites/003.png" class="browserSprite">
+                        <img src="images/pokedex/sprites/003.png" class="listSprite">
                         #003 Venusaur
-                        <span class="browserTypeDot typeGrass">G</span>
-                        <span class="browserTypeDot typePoison">P</span>
+                        <span class="typeDot typeGrass">G</span>
+                        <span class="typeDot typePoison">P</span>
                     </span></li>
                     <li><span class='browserListName'>
-                        <img src="images/pokedex/sprites/004.png" class="browserSprite">
+                        <img src="images/pokedex/sprites/004.png" class="listSprite">
                         #004 Charmander
-                        <span class="browserTypeDot typeFire">F</span>
+                        <span class="typeDot typeFire">F</span>
                     </span></li>
                     <li><span class='browserListName'>
-                        <img src="images/pokedex/sprites/005.png" class="browserSprite">
+                        <img src="images/pokedex/sprites/005.png" class="listSprite">
                         #005 Charmeleon
-                        <span class="browserTypeDot typeFire">F</span>
+                        <span class="typeDot typeFire">F</span>
                     </span></li>
                     <li><span class='browserListName'>
-                        <img src="images/pokedex/sprites/006.png" class="browserSprite">
+                        <img src="images/pokedex/sprites/006.png" class="listSprite">
                         #004 Charizard
-                        <span class="browserTypeDot typeFire">F</span>
-                        <span class="browserTypeDot typeDragon">D</span>
+                        <span class="typeDot typeFire">F</span>
+                        <span class="typeDot typeDragon">D</span>
                     </span></li>
                 </ul> -->
                 <!-- <p id="browserBlankList" class="browserBlank">No Pokémon fall under the current filters. Change your filters, then try again!</p> -->
@@ -257,7 +255,7 @@ session_start();
                         on dropdown change -- update value of text input to name of team by default
                         also make a load option too -->
             <div class="saveTeamContainer">
-                Team Name: <input type="text" id="teamNameInput">
+                <span>Team Name: <input type="text" id="teamNameInput"></span>
                 <button onclick="saveCurrentTeam()" id="saveTeamButton">Save Team</button>
                 <select id="saveSlotSelect" name="saveSlotSelect">
                     <option value="new">+ New Team</option>
@@ -268,15 +266,19 @@ session_start();
                 </select>
             </div>
 
+            <div id="saveTeamMessage" class="saveTeamMessage">Team saved!</div>
+
             <br>
 
             <table id="currentTeamList"></table>
 
             <br>
 
-            <button id="addRandomPokemon">Add Random Pokemon</button>
-            <button id="randomizeCurrentTeam">Randomize Team</button>
-            <button id="resetCurrentTeam" class="warningButton">Reset Team</button>
+            <div class="currentTeamButtons">
+                <button id="addRandomPokemon">Add Random Pokemon</button>
+                <button id="randomizeCurrentTeam">Randomize Team</button>
+                <button id="resetCurrentTeam" class="warningButton">Reset Team</button>
+            </div>
         </div>
     </main>
 
@@ -368,19 +370,19 @@ session_start();
                             <div id="modalPokemonEvolutionWrap" class="modalPokemonColumnsWrap">
                                 <div id="modalPokemonEvoListPrev" class="modalPokemonEvoList notCurrentPokemon">
                                     <ul>
-                                        <li><span class='browserListName'><img src='images/pokedex/sprites/001.png' class='browserSprite'>#001 Bulbasaur</span></li>
+                                        <li><span class='browserListName'><img src='images/pokedex/sprites/001.png' class='listSprite'>#001 Bulbasaur</span></li>
                                     </ul>
                                 </div>
                                 <div id="modalPokemonEvoArrowPrev" class="modalPokemonEvoArrow">➞</div>
                                 <div id="modalPokemonEvoCurrent" class="modalPokemonEvoList currentPokemon">
                                     <ul>
-                                        <li><span class='browserListName'><img src='images/pokedex/sprites/002.png' class='browserSprite'>#002 Ivysaur</span></li>
+                                        <li><span class='browserListName'><img src='images/pokedex/sprites/002.png' class='listSprite'>#002 Ivysaur</span></li>
                                     </ul>
                                 </div>
                                 <div id="modalPokemonEvoArrowNext" class="modalPokemonEvoArrow">➞</div>
                                 <div id="modalPokemonEvoListNext" class="modalPokemonEvoList notCurrentPokemon">
                                     <ul>
-                                        <li><span class='browserListName'><img src='images/pokedex/sprites/003.png' class='browserSprite'>#003 Venusaur</span></li>
+                                        <li><span class='browserListName'><img src='images/pokedex/sprites/003.png' class='listSprite'>#003 Venusaur</span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -438,6 +440,8 @@ session_start();
             SAVEBUTTON: document.getElementById('saveTeamButton'),
             TEAMSELECT: document.getElementById('saveSlotSelect'),
             SLOTS: document.getElementById('saveSlotsDynamicWrap'),
+            
+            MESSAGE: document.getElementById('saveTeamMessage'),
 
             ADDRANDOM: document.getElementById('addRandomPokemon'),
             RANDOMIZE: document.getElementById('randomizeCurrentTeam'),

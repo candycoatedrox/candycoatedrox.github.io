@@ -76,8 +76,6 @@ session_start();
     </header>
 
     <ul class="navbar">
-        <li><a href="home.html.php">Home</a></li>
-        <li><a href="browse.html.php">Browse Teams</a></li>
         <li><a href="builder.html.php">Team Builder</a></li>
         <li><a href="savedTeams.html.php">Saved Teams</a></li>
         <li><a class="current" href="#">ADMIN</a></li>

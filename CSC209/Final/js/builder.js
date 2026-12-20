@@ -222,6 +222,8 @@ function randomizeCurrentTeam() {
 }
 
 function updateCurrentTeamDisplay() {
+    const rowTemplate = HTMLTEMPLATES.currentTeamRow, pokemonTemplate = HTMLTEMPLATES.currentTeamPokemon;
+    const onclickTemplate = HTMLTEMPLATES.currentTeamOnclick, removeButtonTemplate = HTMLTEMPLATES.currentTeamRemoveButton;
     let debug = 'Current team: ', html = '';
     for (let i = 0; i < 6; i++) {
         let onclickHTML = '', pokemonHTML = 'EMPTY', removeButtonHTML = '';
@@ -229,16 +231,17 @@ function updateCurrentTeamDisplay() {
             let id = CURRENTTEAM[i];
             let pokemon = POKEMONDATA[id];
 
-            onclickHTML = HTMLTEMPLATES.currentTeamOnclick.replace('_ID', id);
-            pokemonHTML = HTMLTEMPLATES.currentTeamPokemon.replace('DEXID', pokemon.dexid);
+            onclickHTML = onclickTemplate.replace('_ID', id);
+            pokemonHTML = pokemonTemplate.replace('IMGSPRITE', pokemon.images.sprite);
+            pokemonHTML = pokemonHTML.replace('DEXID', pokemon.dexid);
             pokemonHTML = pokemonHTML.replace('SPECIESNAME', pokemon.name);
-            removeButtonHTML = HTMLTEMPLATES.currentTeamRemoveButton.replace('INDEX', i);
+            removeButtonHTML = removeButtonTemplate.replace('INDEX', i);
 
             debug += ' #' + (id+1) + ' ' + POKEMONDATA[id].name + ',';
         }
         
-        let rowHTML = HTMLTEMPLATES.currentTeamRow.replace('ONCLICK', onclickHTML);
-        rowHTML = rowHTML.replace('INDEX', i);
+        let rowHTML = rowTemplate.replace('ONCLICK', onclickHTML);
+        rowHTML = rowHTML.replace('INDEX', i+1);
         rowHTML = rowHTML.replace('POKEINFO', pokemonHTML);
         rowHTML = rowHTML.replace('REMOVEBUTTON', removeButtonHTML);
 
@@ -273,37 +276,52 @@ function autoPopulateTeamName(teamID) {
     TEAMCONTROLS.NAME.value = USERSAVEDTEAMS[id];
 }
 
+function showTeamSaveMessage(message, duration = 3000) {
+    TEAMCONTROLS.MESSAGE.innerHTML = message;
+    TEAMCONTROLS.MESSAGE.style.visibility = "visible";
+    setTimeout(() => { TEAMCONTROLS.MESSAGE.style.visibility = "hidden"; }, duration);
+}
+
 function saveCurrentTeam() {
     if (CURRENTTEAM.length == 0) {
-        alert("You must add at least one Pokémon to save a team.");
+        showErrorModal(ERRORMODAL, ERRORELEMENTS.TEXT, "You must add at least one Pokémon to save a team.");
         return;
     }
 
     let teamName = TEAMCONTROLS.NAME.value;
-    console.log('teamName: ' + teamName);
     if (teamName == "") {
-        alert("Please enter a name for your team.");
+        showErrorModal(ERRORMODAL, ERRORELEMENTS.TEXT, "Please enter a name for your team.");
         return;
     }
 
     let teamSlot = TEAMCONTROLS.TEAMSELECT.value;
     if (teamSlot == "new") {
+        TEAMCONTROLS.NAME.value = '';
         TEAMCONTROLS.SLOTS.innerHTML += '<option value="' + USERSAVEDTEAMS.length + '">' + teamName + '</option>';
         USERSAVEDTEAMS.push(teamName);
 
         let pokemonStr = arrayToRequestString(CURRENTTEAM);
         callAJAX('php/updateSavedTeams.php?updateType=create&name=' + encodeURIComponent(teamName) + '&pokemon=' + pokemonStr, ajaxCallDebugMessage);
+
+        showTeamSaveMessage('Team "' + teamName + '" successfully saved!');
     } else {
         let teamSlotNum = +teamSlot;
         if (teamSlotNum === NaN || teamSlotNum >= USERSAVEDTEAMS.length) {
             console.log("invalid team slot " + teamSlot);
+            showErrorModal(ERRORMODAL, ERRORELEMENTS.TEXT, "ERROR: Saving to invalid team slot " + teamSlot + ".");
             return;
         }
 
+        TEAMCONTROLS.NAME.value = '';
+
         USERSAVEDTEAMS[teamSlotNum] = teamName;
+        
+        let overwrittenName = TEAMCONTROLS.SLOTS.children[teamSlotNum].innerHTML;
         TEAMCONTROLS.SLOTS.children[teamSlotNum].innerHTML = teamName;
 
         let pokemonStr = arrayToRequestString(CURRENTTEAM);
         callAJAX('php/updateSavedTeams.php?updateType=edit&id=' + teamSlot + '&name=' + encodeURIComponent(teamName) + '&pokemon=' + pokemonStr, ajaxCallDebugMessage);
+
+        showTeamSaveMessage('Team "' + teamName + '" successfully saved over team "' + overwrittenName + '"!');
     }
 }

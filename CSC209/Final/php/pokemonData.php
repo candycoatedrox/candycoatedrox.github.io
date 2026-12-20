@@ -236,7 +236,15 @@ function createSavedTeamsListHTML($user) {
             $spritesHTML .= $spriteHTML;
         }
 
-        $teamHTML = str_replace('INDEX', $i, $teamTemplate);
+        $teamType = 'typeNormal';
+        if (count($team -> pokemon) != 0) {
+            $id = $team -> pokemon[0];
+            $pokemon = $POKEMONDATA[$id];
+            $teamType = $pokemon['types'][0];
+        }
+
+        $teamHTML = str_replace('TYPE', $teamType, $teamTemplate);
+        $teamHTML = str_replace('INDEX', $i, $teamHTML);
         $teamHTML = str_replace('TEAMNAME', $team -> name, $teamHTML);
         $teamHTML = str_replace('TEAMTIME', $team -> userTime, $teamHTML);
         $teamHTML = str_replace('SPRITES', $spritesHTML, $teamHTML);

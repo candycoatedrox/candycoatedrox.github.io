@@ -82,8 +82,23 @@ main {
     font-style: italic;
 }
 
+.teamDetails button {
+    padding: 7px 10px;
+}
+
 .teamDetailsWrap {
     
+}
+.teamDetailsWrap ol {
+    position: relative;
+    bottom: 7px;
+}
+.listSprite {
+    position: relative;
+    top: 7px;
+}
+.loadInBuilder {
+    font-weight: bold;
 }
 
 .renameTeamContainer {

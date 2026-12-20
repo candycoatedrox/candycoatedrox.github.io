@@ -7,8 +7,8 @@ $USERSFILE = "../data/users.json";
 $TEAMSFOLDER = "../data/userteams";
 $ENTRYWEB = "../entry.html.php";
 $TARGETWEB = "../builder.html.php";
-$ADMINWEB = "../admin.html.php";
 //$TARGETWEB = "../home.html.php";
+$ADMINWEB = "../admin.html.php";
 ?>
 
 <h1>Login validation pending...</h1>

@@ -139,15 +139,6 @@ main {
     display: flex;
     align-items: center;
 }
-.browserTypeDot {
-    margin-left: 5px;
-    border-radius: 50%;
-    font-size: 0.85em;
-    font-weight: bold;
-    padding: 2px 5px;
-
-    background-color: grey;
-}
 
 .currentTeam {
     flex: 35%;
@@ -156,8 +147,42 @@ main {
     border-radius: 15px;
 }
 
-.currentTeam button {
+.saveTeamContainer {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.saveTeamContainer button {
+    padding: 7px 10px;
+}
+.saveTeamMessage {
+    visibility: hidden;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+}
 
+.currentTeamCell {
+    position: relative;
+    bottom: 7px;
+    width: 190px;
+}
+.currentTeamCell .listSprite {
+    position: relative;
+    top: 7px;
+}
+.deleteFromTeamButton {
+    margin-left: 10px;
+}
+
+.currentTeamButtons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.currentTeamButtons button {
+    padding: 7px 10px;
 }
 
 

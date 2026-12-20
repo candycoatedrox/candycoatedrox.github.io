@@ -22,19 +22,37 @@ function showTeamDetails(i) {
         TEAMDETAILS.NONESELECTED.style.display = "none";
         TEAMDETAILS.DETAILS.style.display = "block";
 
+        const teamTemplate = HTMLTEMPLATES.teamDetails, pokemonTemplate = HTMLTEMPLATES.teamDetailsPokemon, typeTemplate = HTMLTEMPLATES.browserListItemType;
+
         const team = USERSAVEDTEAMS[i];
 
+        let listHTML = '';
+        for (let i = 0; i < 6; i++) {
+            let pokemonHTML = 'EMPTY';
+            if (i < team.pokemon.length) {
+                let id = team.pokemon[i];
+                let pokemon = POKEMONDATA[id];
 
-        // PLACEHOLDER
-        let html = '<span class="teamDetailsName">' + team.name + '</span><br>edited ' + team.userTime + '<ul>';
-        team.pokemon.forEach(id => {
-            let pokemon = POKEMONDATA[id];
-            html += '<li class="pokeLink" onclick="changePokemonInfoModal(' + id + ', POKEMONINFOMODAL)">#' + pokemon.dexid + ' ' + pokemon.name + '</li>';
-        });
-        html += '</ul>';
-        
-        
+                let typesHTML = '';
+                pokemon.types.forEach(type => {
+                    let typeHTML = typeTemplate.replace('TYPENAME', type);
+                    typeHTML = typeHTML.replace('TYPELETTER', type.slice(0,1));
+                    typesHTML += typeHTML;
+                });
 
+                pokemonHTML = pokemonTemplate.replace('_ID', id);
+                pokemonHTML = pokemonHTML.replace('IMGSPRITE', pokemon.images.sprite);
+                pokemonHTML = pokemonHTML.replace('DEXID', pokemon.dexid);
+                pokemonHTML = pokemonHTML.replace('SPECIESNAME', pokemon.name);
+                pokemonHTML = pokemonHTML.replace('TYPEDOTS', typesHTML);
+            }
+
+            listHTML += '<li>' + pokemonHTML + '</li>';
+        }
+
+        let html = teamTemplate.replace('TEAMNAME', team.name);
+        html = html.replace('TEAMTIME', team.userTime);
+        html = html.replace('POKEMON', listHTML);
 
         TEAMDETAILS.DETAILSWRAP.innerHTML = html;
     }

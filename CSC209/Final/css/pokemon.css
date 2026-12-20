@@ -106,6 +106,21 @@ input {
 
 /* MISC */
 
+.listSprite {
+    display: inline-block;
+    height: 1.5em;
+}
+
+.typeDot {
+    margin-left: 5px;
+    border-radius: 50%;
+    font-size: 0.85em;
+    font-weight: bold;
+    padding: 2px 5px;
+
+    background-color: grey;
+}
+
 .pokeLink { cursor: pointer; }
 .pokeLink:hover { opacity: 0.8; }
 
@@ -189,11 +204,6 @@ input {
 }
 
 /* POKEMON INFO MODAL */
-
-.browserSprite {
-    display: inline-block;
-    height: 1.5em;
-}
 
 .modalPokemonContent {
     padding: 5px 20px 30px;
@@ -287,6 +297,7 @@ input {
     width: stretch;
     height: stretch;
     padding: 10px;
+    margin-top: 40px;
 
     display: flex;
     flex-direction: column;
@@ -423,7 +434,7 @@ canvas {
     font-weight: bold;
     text-decoration: underline;
 }
-.modalPokemonEvoList.currentPokemon .browserSprite { height: 2em; }
+.modalPokemonEvoList.currentPokemon .listSprite { height: 2em; }
 .modalPokemonEvoArrow {
     height: stretch;
     display: flex;
@@ -541,6 +552,96 @@ canvas {
     color: var(--fairyText);
 }
 
+.listTeamContainer.typeNormal {
+    background-color: var(--normalAccent);
+    border: 4px solid var(--normal);
+}
+
+.listTeamContainer.typeGrass {
+    background-color: var(--grassAccent);
+    border: 4px solid var(--grass);
+}
+
+.listTeamContainer.typeFire {
+    background-color: var(--fireAccent);
+    border: 4px solid var(--fire);
+}
+
+.listTeamContainer.typeWater {
+    background-color: var(--waterAccent);
+    border: 4px solid var(--water);
+}
+
+.listTeamContainer.typeElectric {
+    background-color: var(--electricAccent);
+    border: 4px solid var(--electric);
+}
+
+.listTeamContainer.typeBug {
+    background-color: var(--bugAccent);
+    border: 4px solid var(--bug);
+}
+
+.listTeamContainer.typeFlying {
+    background-color: var(--flyingAccent);
+    border: 4px solid var(--flying);
+}
+
+.listTeamContainer.typeRock {
+    background-color: var(--rockAccent);
+    border: 4px solid var(--rock);
+}
+
+.listTeamContainer.typePoison {
+    background-color: var(--poisonAccent);
+    border: 4px solid var(--poison);
+}
+
+.listTeamContainer.typeGround {
+    background-color: var(--groundAccent);
+    border: 4px solid var(--ground);
+}
+
+.listTeamContainer.typeIce {
+    background-color: var(--iceAccent);
+    border: 4px solid var(--ice);
+}
+
+.listTeamContainer.typeFighting {
+    background-color: var(--fightingAccent);
+    border: 4px solid var(--fighting);
+}
+
+.listTeamContainer.typePsychic {
+    background-color: var(--psychicAccent);
+    border: 4px solid var(--psychic);
+}
+
+.listTeamContainer.typeGhost {
+    background-color: var(--ghostAccent);
+    border: 4px solid var(--ghost);
+}
+
+.listTeamContainer.typeDragon {
+    background-color: var(--dragonAccent);
+    border: 4px solid var(--dragon);
+}
+
+.listTeamContainer.typeDark {
+    background-color: var(--darkAccent);
+    border: 4px solid var(--dark);
+}
+
+.listTeamContainer.typeSteel {
+    background-color: var(--steelAccent);
+    border: 4px solid var(--steel);
+}
+
+.listTeamContainer.typeFairy {
+    background-color: var(--fairyAccent);
+    border: 4px solid var(--fairy);
+}
+
 .cardImgContainer.typeNormal, .pokeModalContentWrap.typeNormal, canvas.typeNormal, .listTeamSpriteContainer img.typeNormal {
     border-color: var(--normal);
 }
@@ -615,92 +716,92 @@ canvas {
 
 /* etc. add rest of the types */
 
-.cardType.typeNormal, .modalPokemonType.typeNormal, .browserTypeDot.typeNormal {
+.cardType.typeNormal, .modalPokemonType.typeNormal, .typeDot.typeNormal {
     background-color: var(--normal);
     color: var(--normalText);
 }
 
-.cardType.typeGrass, .modalPokemonType.typeGrass, .browserTypeDot.typeGrass {
+.cardType.typeGrass, .modalPokemonType.typeGrass, .typeDot.typeGrass {
     background-color: var(--grass);
     color: var(--grassText);
 }
 
-.cardType.typeFire, .modalPokemonType.typeFire, .browserTypeDot.typeFire {
+.cardType.typeFire, .modalPokemonType.typeFire, .typeDot.typeFire {
     background-color: var(--fire);
     color: var(--fireText);
 }
 
-.cardType.typeWater, .modalPokemonType.typeWater, .browserTypeDot.typeWater {
+.cardType.typeWater, .modalPokemonType.typeWater, .typeDot.typeWater {
     background-color: var(--water);
     color: var(--waterText);
 }
 
-.cardType.typeElectric, .modalPokemonType.typeElectric, .browserTypeDot.typeElectric {
+.cardType.typeElectric, .modalPokemonType.typeElectric, .typeDot.typeElectric {
     background-color: var(--electric);
     color: var(--electricText);
 }
 
-.cardType.typeBug, .modalPokemonType.typeBug, .browserTypeDot.typeBug {
+.cardType.typeBug, .modalPokemonType.typeBug, .typeDot.typeBug {
     background-color: var(--bug);
     color: var(--bugText);
 }
 
-.cardType.typeFlying, .modalPokemonType.typeFlying, .browserTypeDot.typeFlying {
+.cardType.typeFlying, .modalPokemonType.typeFlying, .typeDot.typeFlying {
     background-color: var(--flying);
     color: var(--flyingText);
 }
 
-.cardType.typeRock, .modalPokemonType.typeRock, .browserTypeDot.typeRock {
+.cardType.typeRock, .modalPokemonType.typeRock, .typeDot.typeRock {
     background-color: var(--rock);
     color: var(--rockText);
 }
 
-.cardType.typePoison, .modalPokemonType.typePoison, .browserTypeDot.typePoison {
+.cardType.typePoison, .modalPokemonType.typePoison, .typeDot.typePoison {
     background-color: var(--poison);
     color: var(--poisonText);
 }
 
-.cardType.typeGround, .modalPokemonType.typeGround, .browserTypeDot.typeGround {
+.cardType.typeGround, .modalPokemonType.typeGround, .typeDot.typeGround {
     background-color: var(--ground);
     color: var(--groundText);
 }
 
-.cardType.typeIce, .modalPokemonType.typeIce, .browserTypeDot.typeIce {
+.cardType.typeIce, .modalPokemonType.typeIce, .typeDot.typeIce {
     background-color: var(--ice);
     color: var(--iceText);
 }
 
-.cardType.typeFighting, .modalPokemonType.typeFighting, .browserTypeDot.typeFighting {
+.cardType.typeFighting, .modalPokemonType.typeFighting, .typeDot.typeFighting {
     background-color: var(--fighting);
     color: var(--fightingText);
 }
 
-.cardType.typePsychic, .modalPokemonType.typePsychic, .browserTypeDot.typePsychic {
+.cardType.typePsychic, .modalPokemonType.typePsychic, .typeDot.typePsychic {
     background-color: var(--psychic);
     color: var(--psychicText);
 }
 
-.cardType.typeGhost, .modalPokemonType.typeGhost, .browserTypeDot.typeGhost {
+.cardType.typeGhost, .modalPokemonType.typeGhost, .typeDot.typeGhost {
     background-color: var(--ghost);
     color: var(--ghostText);
 }
 
-.cardType.typeDragon, .modalPokemonType.typeDragon, .browserTypeDot.typeDragon {
+.cardType.typeDragon, .modalPokemonType.typeDragon, .typeDot.typeDragon {
     background-color: var(--dragon);
     color: var(--dragonText);
 }
 
-.cardType.typeDark, .modalPokemonType.typeDark, .browserTypeDot.typeDark {
+.cardType.typeDark, .modalPokemonType.typeDark, .typeDot.typeDark {
     background-color: var(--dark);
     color: var(--darkText);
 }
 
-.cardType.typeSteel, .modalPokemonType.typeSteel, .browserTypeDot.typeSteel {
+.cardType.typeSteel, .modalPokemonType.typeSteel, .typeDot.typeSteel {
     background-color: var(--steel);
     color: var(--steelText);
 }
 
-.cardType.typeFairy, .modalPokemonType.typeFairy, .browserTypeDot.typeFairy {
+.cardType.typeFairy, .modalPokemonType.typeFairy, .typeDot.typeFairy {
     background-color: var(--fairy);
     color: var(--fairyText);
 }

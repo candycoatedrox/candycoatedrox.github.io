@@ -72,8 +72,6 @@ session_start();
     </header>
 
     <ul class="navbar">
-        <li><a href="home.html.php">Home</a></li>
-        <li><a href="browse.html.php">Browse Teams</a></li>
         <li><a href="builder.html.php">Team Builder</a></li>
         <li><a class="current" href="#">Saved Teams</a></li>
         <?php if ($ADMINENABLED) echo '<li><a href="admin.html.php">ADMIN</a></li>' ?>
@@ -119,7 +117,6 @@ session_start();
                 <div class="renameTeamContainer">
                     <input type="text" id="renameTeamInput">
                     <button id="renameTeamButton">Rename Team</button>
-                    <!-- TODO!! RENAME TEAMS! -->
                 </div>
                 <br>
                 <button id="deleteTeamButton" class="warningButton">Delete Team</button>
@@ -215,19 +212,19 @@ session_start();
                             <div id="modalPokemonEvolutionWrap" class="modalPokemonColumnsWrap">
                                 <div id="modalPokemonEvoListPrev" class="modalPokemonEvoList notCurrentPokemon">
                                     <ul>
-                                        <li><span class='browserListName'><img src='images/pokedex/sprites/001.png' class='browserSprite'>#001 Bulbasaur</span></li>
+                                        <li><span class='browserListName'><img src='images/pokedex/sprites/001.png' class='listSprite'>#001 Bulbasaur</span></li>
                                     </ul>
                                 </div>
                                 <div id="modalPokemonEvoArrowPrev" class="modalPokemonEvoArrow">➞</div>
                                 <div id="modalPokemonEvoCurrent" class="modalPokemonEvoList currentPokemon">
                                     <ul>
-                                        <li><span class='browserListName'><img src='images/pokedex/sprites/002.png' class='browserSprite'>#002 Ivysaur</span></li>
+                                        <li><span class='browserListName'><img src='images/pokedex/sprites/002.png' class='listSprite'>#002 Ivysaur</span></li>
                                     </ul>
                                 </div>
                                 <div id="modalPokemonEvoArrowNext" class="modalPokemonEvoArrow">➞</div>
                                 <div id="modalPokemonEvoListNext" class="modalPokemonEvoList notCurrentPokemon">
                                     <ul>
-                                        <li><span class='browserListName'><img src='images/pokedex/sprites/003.png' class='browserSprite'>#003 Venusaur</span></li>
+                                        <li><span class='browserListName'><img src='images/pokedex/sprites/003.png' class='listSprite'>#003 Venusaur</span></li>
                                     </ul>
                                 </div>
                             </div>
