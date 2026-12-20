@@ -1,0 +1,169 @@
+main {
+    display: flex;
+    gap: 5%;
+    width: 92%;
+    height: 100%;
+    margin: 2% auto 1%;
+}
+
+.browser {
+    height: 550px;
+    flex: 60%;
+    padding: 17px;
+    border: 6px solid blue;
+    border-radius: 15px;
+    overflow-y: clip;
+}
+
+.browserControls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.searchDiv {
+    width: 100%;
+    display: flex;
+}
+.searchBar {
+    width: 100%;
+    padding: 10px;
+    border: 3px solid black;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+    font-size: 18px;
+}
+.searchButton {
+    background-color: aquamarine;
+    padding: 5px 15px;
+    border: 3px solid black;
+    border-radius: 0 5px 5px 0;
+    font-size: 18px;
+    cursor: pointer;
+}
+.searchButton:hover {
+    background-color: #63deb5;
+}
+
+.sortContainer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.filterCategories {
+    display: flex;
+    flex-direction: column;
+}
+.filterCategory {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow: wrap;
+    text-align: center;
+}
+.filterRow {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.filterAll {
+    font-weight: bold;
+}
+.filterButtons {
+    display: flex;
+    gap: 15px;
+}
+.filterButton { font-weight: bold; }
+
+.browserDisplayOptions { display: flex; }
+.browserDisplayOptions button {
+    display: block;
+    padding: 5px 8px;
+    border: 2px solid black;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+}
+.browserDisplayOptions button:last-child {
+    border: 2px solid black;
+    border-radius: 0 5px 5px 0;
+}
+.browserDisplayOptions button:hover { background-color: #ddd; }
+.browserDisplayOptions button.active { background-color: #ccc; }
+
+.browserBody {
+    display: none;
+    /* WHY IS IT EXTENDING PAST THE PARENT DIV */
+}
+.browserBody.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.browserBlank { display: none; }
+
+.pageNavbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 12px;
+}
+.pageArrow {
+    cursor: pointer;
+}
+.pageNumWrap input {
+    width: 20px;
+    font-size: 12px;
+}
+
+.browserGrid {
+
+}
+
+.browserList ul {
+    height: stretch;
+    padding-bottom: 7px;
+    width: stretch;
+    columns: 3;
+    column-wrap: wrap;
+    /*overflow-y: scroll;*/
+    overflow: clip;
+}
+.browserList li { display: none; }
+.browserList li.currentPage { display: block; }
+.browserListName {
+    position: relative;
+    top: 7px;
+    display: flex;
+    align-items: center;
+}
+.browserTypeDot {
+    margin-left: 5px;
+    border-radius: 50%;
+    font-size: 0.85em;
+    font-weight: bold;
+    padding: 2px 5px;
+
+    background-color: grey;
+}
+
+.currentTeam {
+    flex: 35%;
+    padding: 17px;
+    border: 6px solid red;
+    border-radius: 15px;
+}
+
+.currentTeam button {
+
+}
+
+
+.modalPokemonAddToTeamButton {
+    background-color: white;
+    height: stretch;
+}
+.modalPokemonAddToTeamButton.inactive { opacity: 0.5; }
+.modalPokemonAddToTeamButton.inactive:hover { opacity: 0.5; }

@@ -1,0 +1,10 @@
+- All Pokemon data and sprites pulled from https://github.com/Purukitto/pokemon-data.json
+- Loaded Dice sprite pulled from Bulbapedia, the free Pokemon encyclopedia: https://archives.bulbagarden.net/wiki/File:Bag_Loaded_Dice_SV_Sprite.png
+- All Pokemon type colors are pulled from Bulbapedia as well: https://bulbapedia.bulbagarden.net/wiki/Category:Type_color_templates
+
+- Login page built off of Midterm 2
+- Modal login tutorial from https://www.w3schools.com/howto/howto_css_login_form.asp
+- CSS Variables tutorial from https://www.w3schools.com/css/css3_variables.asp
+- AJAX PHP tutorial from https://www.w3schools.com/js/js_ajax_php.asp
+- encodeURIComponent function from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent
+- Code for changing the opacity of a color in JS pulled from our Computational Geometry project

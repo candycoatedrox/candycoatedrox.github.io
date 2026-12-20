@@ -1,0 +1,31 @@
+{
+    "basicPokemonListItem": "<li>#DEXID SPECIESNAME</li>",
+
+    "adminUsersHeader": "<tr><th style='width:20px;'></th><th>Username</th><th>Password</th><th style='width:40%;'>Favorite Pokémon</th>",
+    "adminUserRow": "<tr class='userRow ADMINCLASS' data-id='_ID'><td class='centeredCell'>_ID</td><td>USERNAME</td><td>PASSWORD</td><td><ul>FAVORITES</ul></td></tr>",
+    "adminTeamsHeader": "<tr><th style='width:20px;'></th><th style='width:25%'>Team Name</th><th style='width:18%;'>Last Edited</th><th>Pokémon</th><th style='width:12px;'></th></tr>",
+    "adminTeamRow": "<tr data-id='_ID'><td class='centeredCell'>_ID</td><td class='teamName'>TEAMNAME</td><td class='centeredCell'>TEAMTIME</td><td><ol>POKEMON</ol></td><td>DELETEBUTTON</td></tr>",
+    "adminNoTeamsRow": "<tr><td class='noTeamsRow' colspan='5'>This user has no saved teams to display.</td></tr>",
+    "adminDeleteButton": "<button onclick='showDeleteConfirmation(this)' class='warningButton deleteButton'>&times;</button>",
+
+    "thumbnailCard": "<div class='cardContainer SIZE TYPECLASS'><div class='cardImgContainer TYPECLASS'><img class='cardImg' src='IMGHIRES'></div><p class='cardName'>SPECIESNAME <span class='cardNum'>#DEXID</span></p><div class='cardTypeContainer'>TYPEPILLS</div></div>",
+    "thumbnailCardType": "<div class='cardType typeTYPENAME'>TYPENAME</div>",
+
+    "modalType": "<span class='modalPokemonType typeTYPE'>TYPE</span>",
+    "modalStat": "<div><span class='modalPokemonOverviewHeader'>STATNAME:</span> <span class='modalPokemonOverviewData'>STATVALUE</span></div>",
+    "modalEvoPokemon": "<li ONCLICK><span class='browserListName'><img src='images/pokedex/sprites/DEXID.png' class='browserSprite'>#DEXID SPECIESNAME</span></li>",
+
+    "gridListItem": "",
+    "gridListItemType": "",
+
+    "browserListItem": "<li id='browserList_ID'><span class='browserListName pokeLink'><img src='IMGSPRITE' class='browserSprite'>#DEXID SPECIESNAME TYPEDOTS</span></li>",
+    "browserListItemType": "<span class='browserTypeDot typeTYPENAME'>TYPELETTER</span>",
+
+    "currentTeamRow": "<tr><td ONCLICK>INDEX. POKEINFO</td><td>REMOVEBUTTON</td></tr>",
+    "currentTeamOnclick": "onclick='changePokemonInfoModalBuilder(_ID, POKEMONINFOMODAL)'",
+    "currentTeamPokemon": "#DEXID SPECIESNAME",
+    "currentTeamRemoveButton": "<button onclick='removeFromCurrentTeam(INDEX)' class='deleteFromTeamButton'>Remove</button>",
+
+    "teamsListItem": "<div onclick='showTeamDetails(INDEX)' class='listTeamContainer'><div class='listTeamInfo'><span class='listTeamName'>TEAMNAME</span><span class='listTeamTime'>TEAMTIME</span></div><div class='listTeamSpriteContainer'>SPRITES</div></div>",
+    "teamsListItemSprite": "<img class='typeTYPE' src='IMGSPRITE'>"
+}

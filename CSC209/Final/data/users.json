@@ -1,0 +1,36 @@
+[
+    {
+        "ADMINUSER": true,
+        "username": "Admin",
+        "password": "adminpass",
+        "loggedTimes": 0,
+        "favorites": [
+            44,
+            35
+        ]
+    },
+    {
+        "ADMINUSER": false,
+        "username": "alice",
+        "password": "password",
+        "loggedTimes": 0,
+        "favorites": [
+            20,
+            12
+        ]
+    },
+    {
+        "ADMINUSER": false,
+        "username": "piper",
+        "password": "aaaaa",
+        "loggedTimes": 0,
+        "favorites": []
+    },
+    {
+        "ADMINUSER": false,
+        "username": "a",
+        "password": "a",
+        "loggedTimes": 0,
+        "favorites": []
+    }
+]

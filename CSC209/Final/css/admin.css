@@ -1,0 +1,79 @@
+main {
+    display: flex;
+    gap: 5%;
+    width: 92%;
+    height: 100%;
+    margin: 2% auto 1%;
+}
+
+table, th, td {
+    width: stretch;
+    border: 3px solid black;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 5px 10px;
+}
+
+th {
+    font-style: italic;
+}
+
+td ul, td ol {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+td ul { list-style-type: none; }
+td ol { padding-left: 25px; }
+
+.usersListBox {
+    height: 550px;
+    flex: 45%;
+    padding: 0 17px 17px;
+    border: 6px solid blue;
+    border-radius: 15px;
+
+    overflow: auto;
+}
+
+.usersDisclaimer {
+    font-style: italic;
+}
+
+.userRow { cursor: pointer; }
+.userRow:hover:not(:has(.deleteButton:hover)) { background-color: #ddd; }
+.userRow.adminUser { background-color: #d4fff1; }
+.userRow.adminUser:hover { background-color: #c3eadd; }
+
+.deleteButton {
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.userDetailsBox {
+    height: 550px;
+    flex: 50%;
+    padding: 0 17px 17px;
+    border: 6px solid red;
+    border-radius: 15px;
+
+    overflow: auto;
+}
+
+.teamsUsernameDiv { font-size: 1.1em; }
+.teamsUsername { font-style: italic; }
+
+.noTeamsRow {
+    text-align: center;
+    font-style: italic;
+}
+
+.centeredCell { text-align: center; }
+.teamName {
+    text-align: center;
+    text-decoration: underline;
+}
