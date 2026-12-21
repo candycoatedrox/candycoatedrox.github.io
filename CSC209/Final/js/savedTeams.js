@@ -69,8 +69,6 @@ function renameSavedTeam(i, newName) {
     TEAMLISTITEMS[i].querySelector('.listTeamName').innerHTML = newName;
     TEAMDETAILS.DETAILSWRAP.querySelector('.teamDetailsName').innerHTML = newName;
     TEAMDETAILS.RENAMEINPUT.value = "";
-
-    // TODO: figure out how to update the userTime in both the list and details!!
 }
 
 function showDeleteConfirmation() {
@@ -97,6 +95,4 @@ function deleteSavedTeam(i) {
     updateNoTeamsNotice();
     showTeamDetails(i);
     DELETEMODAL.style.display = "none";
-
-    // TODO: delete team from the HTML list too
 }

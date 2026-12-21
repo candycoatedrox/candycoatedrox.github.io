@@ -82,11 +82,7 @@ session_start();
             favorites: false
         };
 
-        let NPAGESGRID = 50;
         let NPAGESLIST = 50;
-
-        let BROWSERDISPLAY = 'List';
-        let CURRENTGRIDPAGE = -1;
         let CURRENTLISTPAGE = -1;
 
         console.log(USERFAVORITES);
@@ -118,10 +114,6 @@ session_start();
                 <div id="sortContainer" class="sortContainer">
                     <div class="favoritesDiv">
                         Favorites only: <input type="checkbox" id="favorites">
-                    </div>
-                    <div id="browserDisplayOptions" class="browserDisplayOptions">
-                        <button id="displayGrid">Grid</button>
-                        <button class="active" id="displayList">List</button>
                     </div>
                 </div>
                 <div id="sortFilterDiv" class="sortFilterDiv">
@@ -181,26 +173,8 @@ session_start();
                 </div>
             </div>
 
-            <?php $browserHTML = createBrowserPokemonHTML(); ?>
-
-            <!-- add pages to browsers? -->
-
-            <div id="browserBodyGrid" class="browserBody browserGrid">
-                <?php echo $browserHTML['grid']; ?>
-                <!-- <p id="browserBlankGrid" class="browserBlank">No Pokémon fall under the current filters. Change your filters, then try again!</p> -->
-
-                <!-- TODO!! GRID LAYOUT -->
-                <div class="pageNavbar">
-                    <span onclick="setBrowserGridPage(0)" id="firstPageGrid" class="pageArrow"><<</span>
-                    <span onclick="setBrowserGridPage(CURRENTGRIDPAGE-1)" id="prevPageGrid" class="pageArrow"><</span>
-                    <span class="pageNumWrap">Page <input id="pageInputGrid" type="text" value="1">/<span id="pageCountGrid">50</span></span>
-                    <span onclick="setBrowserGridPage(CURRENTGRIDPAGE+1)" id="nextPageGrid" class="pageArrow">></span>
-                    <span onclick="setBrowserGridPage(150)" id="lastPageGrid" class="pageArrow">>></span>
-                </div>
-            </div>
-
             <div id="browserBodyList" class="browserBody browserList active">
-                <?php echo $browserHTML['list']; ?>
+                <?php echo createBrowserPokemonHTML(); ?>
                 <!-- can show 48 pokemon at a time -->
                 <!-- <ul>
                     <li><span class='browserListName' id="browserList0">
@@ -245,16 +219,9 @@ session_start();
                     <span onclick="setBrowserListPage(150)" id="lastPageList" class="pageArrow">>></span>
                 </div>
             </div>
-
-            <!-- allow display as thumbnail cards or text lists with sprites -->
-            <!-- parse Pokemon JSON via JS, then handle it in JS! -->
         </div>
 
         <div id="currentTeam" class="currentTeam">
-            <!-- show current team on JS canvas? -->
-            <!-- save a team to a dropdown of "save slots" (prev teams)
-                        on dropdown change -- update value of text input to name of team by default
-                        also make a load option too -->
             <div class="saveTeamContainer">
                 <span>Team Name: <input type="text" id="teamNameInput"></span>
                 <button onclick="saveCurrentTeam()" id="saveTeamButton">Save Team</button>
@@ -411,10 +378,7 @@ session_start();
             SEARCHBUTTON: document.getElementById('searchButton'),
 
             FAVORITES: document.getElementById('favorites'),
-            DISPLAYBUTTONS: Array.from(document.querySelectorAll(".browserDisplayOptions button")),
 
-            PAGEINPUTGRID: document.getElementById('pageInputGrid'),
-            PAGECOUNTGRID: document.getElementById('pageCountGrid'),
             PAGEINPUTLIST: document.getElementById('pageInputList'),
             PAGECOUNTLIST: document.getElementById('pageCountList'),
 
@@ -427,13 +391,8 @@ session_start();
         };
 
         const BROWSER = {
-            GRID: document.getElementById('browserBodyGrid'),
-            GRIDITEMS: Array.from(document.querySelectorAll('PLACEHOLDER')), // TODO
-            GRIDBLANK: document.getElementById('browserBlankGrid'),
-
             LIST: document.getElementById('browserBodyList'),
-            LISTITEMS: Array.from(document.querySelectorAll('.browserList li')),
-            LISTBLANK: document.getElementById('browserBlankList')
+            LISTITEMS: Array.from(document.querySelectorAll('.browserList li'))
         };
 
         const TEAMCONTROLS = {
@@ -511,19 +470,6 @@ session_start();
         });
         INPUT.GENFILTERS.forEach(cbox => {
             cbox.addEventListener('change', () => { updateFilterAllBox(false, cbox); });
-        });
-
-        INPUT.DISPLAYBUTTONS.forEach(button => {
-            button.addEventListener('click', () => {
-                INPUT.DISPLAYBUTTONS.forEach(b => b.classList.remove('active'));
-                button.classList.add('active');
-
-                BROWSER.GRID.classList.remove('active');
-                BROWSER.LIST.classList.remove('active');
-                document.getElementById('browserBody' + button.innerHTML).classList.add('active');
-
-                BROWSERDISPLAY = button.innerHTML;
-            });
         });
 
         BROWSER.LISTITEMS.forEach((item, n) => {

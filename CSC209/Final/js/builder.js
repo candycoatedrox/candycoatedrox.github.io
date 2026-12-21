@@ -1,14 +1,12 @@
 function initBuilderPage(loadTeamID = -1, loadedTeamIDs = []) {
-    initBrowsers();
+    initBrowser();
     initBuilderSavedTeams(loadTeamID, loadedTeamIDs);
 }
 
 /* BROWSER */
 
-function initBrowsers() {
-    updatePageCounts();
-
-    setBrowserGridPage(0);
+function initBrowser() {
+    updateBrowserPageCount();
     setBrowserListPage(0);
 }
 
@@ -89,27 +87,14 @@ function updateBrowserFilters() {
         }
     }
 
-    updatePageCounts();
-    setBrowserGridPage(CURRENTGRIDPAGE, true);
+    updateBrowserPageCount();
     setBrowserListPage(CURRENTLISTPAGE, true);
 }
 
-function updatePageCounts() {
+function updateBrowserPageCount() {
     let nPokemon = FILTERSHOWNPOKEMON.length;
-
-    NPAGESGRID = Math.ceil(nPokemon / NPOKEMONGRIDPAGE);
-    INPUT.PAGECOUNTGRID.innerHTML = NPAGESGRID;
-
     NPAGESLIST = Math.ceil(nPokemon / NPOKEMONLISTPAGE);
     INPUT.PAGECOUNTLIST.innerHTML = NPAGESLIST;
-}
-
-function setBrowserGridPage(n, filtersChanged = false) {
-
-
-
-
-
 }
 
 function setBrowserListPage(n, filtersChanged = false) {
@@ -117,14 +102,6 @@ function setBrowserListPage(n, filtersChanged = false) {
     else if (n >= NPAGESLIST) n = NPAGESLIST-1;
 
     if (!filtersChanged && CURRENTLISTPAGE === n) return; // page has not changed
-
-    /*
-    if (FILTERSHOWNPOKEMON.length == 0) {
-        BROWSER.LISTBLANK.style.display = "block";
-    } else {
-        BROWSER.LISTBLANK.style.display = "none";
-    }
-    */
 
     // hide all pokemon on previous page
     let j = CURRENTLISTPAGE * NPOKEMONLISTPAGE;
@@ -223,7 +200,6 @@ function resetCurrentTeam() {
 }
 
 function randomizeCurrentTeam() {
-    // TODO: make randomize obey filters?
     CURRENTTEAM = getRandomTeamIDs(POKEMONDATA.length);
     updateCurrentTeamDisplay();
 }

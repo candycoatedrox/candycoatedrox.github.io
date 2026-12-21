@@ -172,22 +172,12 @@ function createThumbnailCards($ids, $large = false) {
 function createBrowserPokemonHTML() {
     global $POKEMONDATA;
     global $HTMLTEMPLATES;
-    $gridItemTemplate = ''; // TODO
-    $gridItemTypeTemplate = ''; // TODO
     $listItemTemplate = $HTMLTEMPLATES -> browserListItem;
     $listTypeTemplate = $HTMLTEMPLATES -> browserListItemType;
 
-    $html = ['grid' => '', 'list' => '<ul>'];
-
+    $html = '<ul>';
     for ($i = 0; $i < count($POKEMONDATA); $i++) {
         $pokemon = $POKEMONDATA[$i];
-        
-        $gridTypesHTML = '';
-        $gridHTML = '';
-        // TODO: get grid HTML, append to $html['grid']
-        //$html['grid'] .= $gridHTML;
-
-
 
         $listTypesHTML = '';
         foreach ($pokemon['types'] as $type) {
@@ -202,10 +192,9 @@ function createBrowserPokemonHTML() {
         $listHTML = str_replace('SPECIESNAME', $pokemon['name'], $listHTML);
         $listHTML = str_replace('TYPEDOTS', $listTypesHTML, $listHTML);
         
-        $html['list'] .= $listHTML;
+        $html .= $listHTML;
     }
-
-    $html['list'] .= '</ul>';
+    $html .= '</ul>';
 
     return $html;
 }

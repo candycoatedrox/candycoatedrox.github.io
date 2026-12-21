@@ -15,9 +15,6 @@
     "modalStat": "<div><span class='modalPokemonOverviewHeader'>STATNAME:</span> <span class='modalPokemonOverviewData'>STATVALUE</span></div>",
     "modalEvoPokemon": "<li ONCLICK><span class='browserListName'><img src='images/pokedex/sprites/DEXID.png' class='listSprite'>#DEXID SPECIESNAME</span></li>",
 
-    "gridListItem": "",
-    "gridListItemType": "",
-
     "browserListItem": "<li id='browserList_ID'><span class='browserListName pokeLink'><img src='IMGSPRITE' class='listSprite'>#DEXID SPECIESNAME TYPEDOTS</span></li>",
     "browserListItemType": "<span class='typeDot typeTYPENAME'>TYPELETTER</span>",
 
