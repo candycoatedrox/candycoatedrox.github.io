@@ -110,7 +110,7 @@ session_start();
                 </li>
             </ol>
 
-            <p>The random Pokémon team on entry.html.php is created and regenerated using PHP. It was the first feature I implemented that dynamically generated HTML based on Pokémon data, and I realized later when creating the Team Builder page that it's much simpler to just use JavaScript instead. However, I didn't have the time to redo the entry page uses JavaScript, so it still uses PHP unnecessarily.</p>
+            <p>The random Pokémon team on entry.html.php is created and regenerated using PHP, with an AJAX call to getThumbnailsFromIDs.php. It was the first feature I implemented that dynamically generated HTML based on Pokémon data, and I realized later when creating the Team Builder page that it's much simpler to just use JavaScript instead. However, I didn't have the time to redo the entry page uses JavaScript, so it still uses PHP unnecessarily.</p>
 
             <p><u>Changes since the interview:</u></p>
             <ul>
