@@ -6,9 +6,7 @@ the list. Here I've hardcoded the IDs of the first Pokemon
 in each generation, which allows each Pokemon to be
 assigned a generation within the code.
 */
-$GENSTARTIDS = [0, 152, 252, 387, 494, 650, 722, 810, 906, 1050]; // gen ix included in case I get around to adding it
-
-// TODO: figure out how to handle regional forms??
+$GENSTARTIDS = [0, 152, 252, 387, 494, 650, 722, 810, 906, 1050]; // Gen IX included in case I get around to adding Pokemon data for it
 
 function formatPokemonData($filePath) {
     $rawJSON = json_decode(file_get_contents($filePath));

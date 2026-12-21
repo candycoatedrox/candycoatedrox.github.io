@@ -2,7 +2,7 @@
     {
         "ADMINUSER": true,
         "username": "Admin",
-        "password": "adminpass",
+        "password": "admin",
         "loggedTimes": 0,
         "favorites": [
             44,

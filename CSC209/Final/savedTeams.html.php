@@ -75,6 +75,7 @@ session_start();
         <li><a href="builder.html.php">Team Builder</a></li>
         <li><a class="current" href="#">Saved Teams</a></li>
         <?php if ($ADMINENABLED) echo '<li><a href="admin.html.php">ADMIN</a></li>' ?>
+        <li><a href="about.html.php">About</a></li>
     </ul>
 
     <br>

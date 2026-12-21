@@ -182,10 +182,17 @@ function addToCurrentTeam(pokeID) {
     } else if (CURRENTTEAM.length >= 6) {
         showErrorModal(ERRORMODAL, ERRORELEMENTS.TEXT, "You already have 6 Pokémon on your team.");
     } else {
-        CURRENTTEAM.push(pokeID);
+        directAddToCurrentTeam(pokeID);
         MODALELEMENTS.ADDTEAM.classList.add('inactive');
-        updateCurrentTeamDisplay();
+
+        let name = POKEMONDATA[pokeID].name;
+        showErrorModal(ERRORMODAL, ERRORELEMENTS.TEXT, "Added the Pokémon " + name + " to your team.");
     }
+}
+
+function directAddToCurrentTeam(pokeID) {
+    CURRENTTEAM.push(pokeID);
+    updateCurrentTeamDisplay();
 }
 
 function addRandomPokemonToCurrentTeam() {
@@ -201,7 +208,7 @@ function addRandomPokemonToCurrentTeam() {
             }
         }
         
-        addToCurrentTeam(id);
+        directAddToCurrentTeam(id);
     }
 }
 
@@ -226,11 +233,12 @@ function updateCurrentTeamDisplay() {
     const onclickTemplate = HTMLTEMPLATES.currentTeamOnclick, removeButtonTemplate = HTMLTEMPLATES.currentTeamRemoveButton;
     let debug = 'Current team: ', html = '';
     for (let i = 0; i < 6; i++) {
-        let onclickHTML = '', pokemonHTML = 'EMPTY', removeButtonHTML = '';
+        let linkClassHTML = '', onclickHTML = '', pokemonHTML = 'EMPTY', removeButtonHTML = '';
         if (i < CURRENTTEAM.length) {
             let id = CURRENTTEAM[i];
             let pokemon = POKEMONDATA[id];
 
+            linkClassHTML = 'pokeLink';
             onclickHTML = onclickTemplate.replace('_ID', id);
             pokemonHTML = pokemonTemplate.replace('IMGSPRITE', pokemon.images.sprite);
             pokemonHTML = pokemonHTML.replace('DEXID', pokemon.dexid);
@@ -240,7 +248,8 @@ function updateCurrentTeamDisplay() {
             debug += ' #' + (id+1) + ' ' + POKEMONDATA[id].name + ',';
         }
         
-        let rowHTML = rowTemplate.replace('ONCLICK', onclickHTML);
+        let rowHTML = rowTemplate.replace('LINKCLASS', linkClassHTML);
+        rowHTML = rowHTML.replace('ONCLICK', onclickHTML);
         rowHTML = rowHTML.replace('INDEX', i+1);
         rowHTML = rowHTML.replace('POKEINFO', pokemonHTML);
         rowHTML = rowHTML.replace('REMOVEBUTTON', removeButtonHTML);

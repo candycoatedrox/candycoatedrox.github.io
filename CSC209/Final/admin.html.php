@@ -28,7 +28,7 @@ session_start();
     $POKEMONFILE = 'data/pokemon/pokedex.json';
 	$USERSFILE = 'data/users.json';
 
-    $BACKUPWEB = 'home.html.php'; // send the user to this page if they aren't an admin
+    $BACKUPWEB = 'builder.html.php'; // send the user to this page if they aren't an admin
 
     $HTMLTEMPLATES = json_decode(file_get_contents($TEMPLATESFILE));
     $POKEMONDATA = formatPokemonData($POKEMONFILE);
@@ -60,7 +60,6 @@ session_start();
         const USERSSAVEDTEAMS = JSON.parse('<?php echo convertAllUserSavedTeamsForJS(); ?>');
 
         let ACTIVEUSER = 0;
-        // TODO: DELETE ALL REFERENCES TO DELETING USER!!!!!!!!!!!!
         let DELETINGID = -1;
 
         console.log(USERSSAVEDTEAMS);
@@ -79,6 +78,7 @@ session_start();
         <li><a href="builder.html.php">Team Builder</a></li>
         <li><a href="savedTeams.html.php">Saved Teams</a></li>
         <li><a class="current" href="#">ADMIN</a></li>
+        <li><a href="about.html.php">About</a></li>
     </ul>
 
     <main>

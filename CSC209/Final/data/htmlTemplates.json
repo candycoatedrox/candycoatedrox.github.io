@@ -21,7 +21,7 @@
     "browserListItem": "<li id='browserList_ID'><span class='browserListName pokeLink'><img src='IMGSPRITE' class='listSprite'>#DEXID SPECIESNAME TYPEDOTS</span></li>",
     "browserListItemType": "<span class='typeDot typeTYPENAME'>TYPELETTER</span>",
 
-    "currentTeamRow": "<tr><td class='currentTeamCell' ONCLICK>INDEX. POKEINFO</td><td>REMOVEBUTTON</td></tr>",
+    "currentTeamRow": "<tr><td class='currentTeamCell LINKCLASS' ONCLICK>INDEX. POKEINFO</td><td>REMOVEBUTTON</td></tr>",
     "currentTeamOnclick": "onclick='changePokemonInfoModalBuilder(_ID, POKEMONINFOMODAL)'",
     "currentTeamPokemon": "<img src='IMGSPRITE' class='listSprite'>#DEXID SPECIESNAME",
     "currentTeamRemoveButton": "<button onclick='removeFromCurrentTeam(INDEX)' class='deleteFromTeamButton'>Remove</button>",

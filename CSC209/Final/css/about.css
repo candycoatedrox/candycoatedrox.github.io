@@ -1,0 +1,15 @@
+.usersListBox, .userDetailsBox {
+    overflow-y: scroll;
+}
+
+.requirement {
+    font-weight: bold;
+}
+.requirement ul {
+    font-weight: normal;
+}
+
+.smallNote {
+    font-size: 14px;
+    font-style: italic;
+}

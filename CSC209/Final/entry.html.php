@@ -50,6 +50,11 @@ session_start();
         <button id="register" class="openModal">Register</button>
     </div>
 
+    <div class="blurb">
+        <div class="blurbTitle">Create and edit teams of Pokémon!</div>
+        <div class="blurbSubtitle">Preview an example team below...</div>
+    </div>
+
     <div class="center">
         <div id="team" class="team">
         <?php
@@ -68,7 +73,7 @@ session_start();
     </div>
 
     <footer>
-
+        <p><a href='about.html.php'>About this site</a></p>
     </footer>
 
 

@@ -44,8 +44,8 @@ ul.navbar {
     background-color: #282f39;
 }
 
-.navbar li {
-    /* border-right: 2px solid white; */
+.navbar li:last-child {
+    margin-left: auto;
 }
 
 .navbar li a {
